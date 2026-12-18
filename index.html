@@ -3,14 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rusted Humanoid Robot — Character Concept Art</title>
-  <meta name="description" content="Full-body character concept art of a humanoid industrial robot left abandoned to corrode for years.">
-  <meta property="og:title" content="Rusted Humanoid Robot — Character Concept Art">
-  <meta property="og:description" content="Full-body character concept art of a humanoid industrial robot left abandoned to corrode for years.">
+  <title>Rusted Humanoid Robot — Concept Art &amp; Interactive 3D Render</title>
+  <meta name="description" content="Full-body character concept art and interactive walking Three.js 3D rendering of a humanoid industrial robot left abandoned to rust for years.">
+  <meta property="og:title" content="Rusted Humanoid Robot — Concept Art &amp; Interactive 3D Render">
+  <meta property="og:description" content="Full-body character concept art and interactive walking Three.js 3D rendering of a humanoid industrial robot left abandoned to rust for years.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://normandra.github.io/rusted-robot-concept/assets/rusted-robot.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311100f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%237d94a6' stroke-width='1.75' opacity='0.65'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23d48244'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffd29d'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <div class="page-shell">
@@ -20,12 +28,49 @@
         <span class="mono-label">UNIT // ABANDONED</span>
       </div>
       <div class="top-bar-right">
-        <span class="mono-label">CONCEPT ART — 01</span>
+        <span class="mono-label">CONCEPT SHEET &amp; 3D RIG — 01</span>
       </div>
     </header>
 
-    <main class="gallery-layout">
-      <section class="artwork-column" aria-label="Character illustration">
+    <section class="dual-showcase" aria-label="3D render and 2D concept art">
+      <article class="showcase-card" aria-label="Interactive 3D rendering">
+        <div class="card-header">
+          <span class="mono-label">3D INTERACTIVE RENDER // WALKING</span>
+          <span class="orbit-hint mono-label">DRAG TO ORBIT · SCROLL TO ZOOM</span>
+        </div>
+
+        <div class="viewport-stage" id="viewport-3d">
+          <div class="viewport-overlay" id="viewport-loading">
+            <span class="mono-label">INITIALIZING WEBGL RIG…</span>
+          </div>
+          <div class="viewport-overlay viewport-error" id="viewport-error" hidden>
+            <span class="mono-label">WEBGL UNAVAILABLE IN THIS BROWSER</span>
+          </div>
+        </div>
+
+        <div class="control-bar" role="toolbar" aria-label="3D animation and camera controls">
+          <div class="control-group" role="group" aria-label="Animation mode">
+            <button type="button" class="ctrl-btn is-active" id="mode-walk">Walking</button>
+            <button type="button" class="ctrl-btn" id="mode-idle">Idle</button>
+          </div>
+
+          <div class="control-group" role="group" aria-label="Playback and speed">
+            <button type="button" class="ctrl-btn" id="toggle-play" aria-pressed="false">Pause</button>
+            <button type="button" class="ctrl-btn ctrl-speed" data-speed="0.5">0.5&times;</button>
+            <button type="button" class="ctrl-btn ctrl-speed is-active" data-speed="1">1&times;</button>
+            <button type="button" class="ctrl-btn ctrl-speed" data-speed="1.5">1.5&times;</button>
+          </div>
+
+          <button type="button" class="ctrl-btn ctrl-reset" id="reset-camera">Reset View</button>
+        </div>
+      </article>
+
+      <article class="showcase-card" aria-label="Original 2D concept illustration">
+        <div class="card-header">
+          <span class="mono-label">2D CONCEPT ILLUSTRATION</span>
+          <span class="mono-label">3:4 STUDY</span>
+        </div>
+
         <figure class="artwork-frame">
           <button
             type="button"
@@ -42,7 +87,7 @@
             >
           </button>
           <figcaption class="artwork-caption">
-            <span class="caption-note">3:4 Full-Body Turnaround Study</span>
+            <span class="caption-note">Original Reference Plate</span>
             <div class="caption-actions">
               <button type="button" class="action-link" id="inspect-button">
                 Inspect Full Resolution
@@ -57,43 +102,37 @@
             </div>
           </figcaption>
         </figure>
-      </section>
+      </article>
+    </section>
 
-      <aside class="notes-column" aria-label="Concept sheet details">
-        <div class="title-block">
-          <p class="eyebrow mono-label">CHARACTER DESIGN ARCHIVE</p>
-          <h1>Rusted Humanoid Robot</h1>
-          <p class="lead">
-            A utilitarian industrial chassis left exposed to the elements for years—its factory slate-blue enamel flaking away into pitted steel, rainwater streaks, and quiet mechanical decay.
-          </p>
-        </div>
+    <section class="dossier-layout" aria-label="Concept sheet documentation">
+      <div class="dossier-intro">
+        <p class="eyebrow mono-label">CHARACTER DESIGN ARCHIVE</p>
+        <h1>Rusted Humanoid Robot</h1>
+        <p class="lead">
+          A utilitarian industrial chassis left exposed to the elements for years—translated from the original 2D turnaround into a real-time articulated Three.js 3D rig with procedural corrosion textures and a weighted walking cycle.
+        </p>
 
-        <section class="notes-section" aria-labelledby="design-notes-heading">
-          <h2 id="design-notes-heading" class="section-heading mono-label">DESIGN &amp; WEATHERING NOTES</h2>
-          <dl class="notes-list">
-            <div class="note-card">
-              <dt>Corrosion &amp; Wear</dt>
-              <dd>
-                Sun-bleached slate-blue armor plates flake and blister along panel seams, revealing deep oxidized rust, pitted bare steel, and dark vertical rainwater streaks beneath rivets and joints.
-              </dd>
+        <div class="notes-section">
+          <h2 class="section-heading mono-label">TECHNICAL SPECS</h2>
+          <dl class="specs-grid">
+            <div class="spec-item">
+              <dt class="mono-label">2D CONCEPT</dt>
+              <dd>864 &times; 1152 px (JPEG)</dd>
             </div>
-            <div class="note-card">
-              <dt>Exposed Mechanics &amp; Overgrowth</dt>
-              <dd>
-                A rusted-through chest cavity exposes internal cabling and seized structural ribs, while dried moss and stray grass tufts collect inside collar recesses, shoulder joints, and shin guards.
-              </dd>
+            <div class="spec-item">
+              <dt class="mono-label">3D WEBGL RIG</dt>
+              <dd>Three.js · Procedural PBR</dd>
             </div>
-            <div class="note-card">
-              <dt>Asymmetric Optics</dt>
-              <dd>
-                One cracked, cloudy glass lens sits dead in its socket beside a faintly glowing amber optic—a quiet last spark of reserve power.
-              </dd>
+            <div class="spec-item">
+              <dt class="mono-label">LOCOMOTION</dt>
+              <dd>Articulated Walk Cycle</dd>
             </div>
           </dl>
-        </section>
+        </div>
 
-        <section class="notes-section" aria-labelledby="palette-heading">
-          <h2 id="palette-heading" class="section-heading mono-label">MATERIAL PALETTE</h2>
+        <div class="notes-section">
+          <h2 class="section-heading mono-label">MATERIAL PALETTE</h2>
           <ul class="palette-grid">
             <li class="swatch-item">
               <span class="swatch-color" style="background-color: #7d94a6;" aria-hidden="true"></span>
@@ -131,27 +170,33 @@
               </span>
             </li>
           </ul>
-        </section>
+        </div>
+      </div>
 
-        <section class="notes-section" aria-labelledby="specs-heading">
-          <h2 id="specs-heading" class="section-heading mono-label">TECHNICAL SPECS</h2>
-          <dl class="specs-grid">
-            <div class="spec-item">
-              <dt class="mono-label">DIMENSIONS</dt>
-              <dd>864 &times; 1152 px</dd>
-            </div>
-            <div class="spec-item">
-              <dt class="mono-label">ASPECT RATIO</dt>
-              <dd>3:4 Portrait</dd>
-            </div>
-            <div class="spec-item">
-              <dt class="mono-label">FORMAT</dt>
-              <dd>JPEG</dd>
-            </div>
-          </dl>
-        </section>
-      </aside>
-    </main>
+      <div class="notes-section" aria-labelledby="design-notes-heading">
+        <h2 id="design-notes-heading" class="section-heading mono-label">DESIGN &amp; WEATHERING NOTES</h2>
+        <dl class="notes-list">
+          <div class="note-card">
+            <dt>Corrosion &amp; Wear</dt>
+            <dd>
+              Sun-bleached slate-blue armor plates flake and blister along panel seams, revealing deep oxidized rust, pitted bare steel, and dark vertical rainwater streaks beneath rivets and joints.
+            </dd>
+          </div>
+          <div class="note-card">
+            <dt>Exposed Mechanics &amp; Overgrowth</dt>
+            <dd>
+              A rusted-through chest cavity exposes internal cabling and seized structural ribs, while dried moss and stray grass tufts collect inside collar recesses, shoulder joints, and shin guards.
+            </dd>
+          </div>
+          <div class="note-card">
+            <dt>Asymmetric Optics &amp; Gait</dt>
+            <dd>
+              One cracked, cloudy glass lens sits dead beside a flickering amber reserve optic, while the articulated rig walks with a grounded industrial stride and slight stiffness in the corroded right knee.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
   </div>
 
   <div
@@ -181,6 +226,7 @@
     </div>
   </div>
 
+  <script type="module" src="robot3d.js"></script>
   <script>
     (function () {
       const lightbox = document.getElementById('lightbox');
