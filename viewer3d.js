@@ -138,7 +138,7 @@ function initViewer() {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(container.clientWidth || 640, container.clientHeight || 540, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.15;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.className = 'viewport-canvas';
@@ -151,7 +151,7 @@ function initViewer() {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTexture;
-  scene.environmentIntensity = 0.72;
+  scene.environmentIntensity = 0.60;
   pmrem.dispose();
 
   // Camera framed to match the 2D concept art's 3/4 turnaround angle
@@ -177,30 +177,30 @@ function initViewer() {
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.update();
 
-  // Soft studio overcast three-point lighting
-  const hemiLight = new THREE.HemisphereLight(0xdce2e7, 0x5c5347, 0.85);
+  // Sculptural studio three-point lighting to carve beveled armor & hollow cavities
+  const hemiLight = new THREE.HemisphereLight(0xdce2e7, 0x52493e, 0.55);
   scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight(0xfff5e8, 2.15);
-  keyLight.position.set(-2.5, 4.4, 3.3);
+  const keyLight = new THREE.DirectionalLight(0xfff4e4, 2.55);
+  keyLight.position.set(-2.9, 4.1, 2.7);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.mapSize.set(2048, 2048);
   keyLight.shadow.camera.near = 0.5;
   keyLight.shadow.camera.far = 12;
   keyLight.shadow.camera.left = -1.6;
   keyLight.shadow.camera.right = 1.6;
   keyLight.shadow.camera.top = 2.4;
   keyLight.shadow.camera.bottom = -0.6;
-  keyLight.shadow.bias = -0.0004;
-  keyLight.shadow.normalBias = 0.015;
+  keyLight.shadow.bias = -0.00035;
+  keyLight.shadow.normalBias = 0.014;
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xbfd0de, 0.92);
-  fillLight.position.set(3.2, 2.2, 2.0);
+  const fillLight = new THREE.DirectionalLight(0xb9cce0, 0.74);
+  fillLight.position.set(3.4, 2.1, 2.0);
   scene.add(fillLight);
 
-  const rimLight = new THREE.DirectionalLight(0xf3d4b2, 1.05);
-  rimLight.position.set(1.6, 2.8, -3.4);
+  const rimLight = new THREE.DirectionalLight(0xf5d6b0, 1.35);
+  rimLight.position.set(1.8, 2.9, -3.2);
   scene.add(rimLight);
 
   const env = buildStudioFloor(scene);
@@ -318,7 +318,7 @@ function initViewer() {
   // Load Blender-baked rigged GLB model
   const loader = new GLTFLoader();
   loader.load(
-    'assets/rusted-robot.glb',
+    'assets/rusted-robot.glb?v=2',
     (gltf) => {
       const model = gltf.scene;
       model.traverse((child) => {
@@ -328,7 +328,18 @@ function initViewer() {
           child.frustumCulled = false;
           const mats = Array.isArray(child.material) ? child.material : [child.material];
           for (const mat of mats) {
-            if (mat && mat.emissiveMap) {
+            if (!mat) continue;
+            if (mat.aoMap) {
+              mat.aoMapIntensity = 0.85;
+              // Ensure UV channel matches glTF texCoord 0
+              if (child.geometry && !child.geometry.attributes.uv1 && mat.aoMap.channel === 1) {
+                mat.aoMap.channel = 0;
+              }
+            }
+            if (mat.normalMap) {
+              mat.normalScale.set(1.15, 1.15);
+            }
+            if (mat.emissiveMap) {
               state.emissiveMaterials.push(mat);
             }
           }
