@@ -35,7 +35,7 @@
     <section class="dual-showcase" aria-label="3D render and 2D concept art">
       <article class="showcase-card" aria-label="Interactive 3D rendering">
         <div class="card-header">
-          <span class="mono-label">3D INTERACTIVE RENDER // WALKING</span>
+          <span class="mono-label" id="viewport-status-tag">3D INTERACTIVE RENDER // WALKING (1&times;)</span>
           <span class="orbit-hint mono-label">DRAG TO ORBIT · SCROLL TO ZOOM</span>
         </div>
 
@@ -52,6 +52,7 @@
           <div class="control-group" role="group" aria-label="Animation mode">
             <button type="button" class="ctrl-btn is-active" id="mode-walk">Walking</button>
             <button type="button" class="ctrl-btn" id="mode-idle">Idle</button>
+            <button type="button" class="ctrl-btn" id="mode-concept">Concept Pose</button>
           </div>
 
           <div class="control-group" role="group" aria-label="Playback and speed">
@@ -61,7 +62,10 @@
             <button type="button" class="ctrl-btn ctrl-speed" data-speed="1.5">1.5&times;</button>
           </div>
 
-          <button type="button" class="ctrl-btn ctrl-reset" id="reset-camera">Reset View</button>
+          <div class="control-group" role="group" aria-label="Camera controls">
+            <button type="button" class="ctrl-btn" id="toggle-turntable" aria-pressed="false">Turntable</button>
+            <button type="button" class="ctrl-btn ctrl-reset" id="reset-camera">Reset View</button>
+          </div>
         </div>
       </article>
 
@@ -226,7 +230,7 @@
     </div>
   </div>
 
-  <script type="module" src="robot3d.js"></script>
+  <script type="module" src="viewer3d.js"></script>
   <script>
     (function () {
       const lightbox = document.getElementById('lightbox');
